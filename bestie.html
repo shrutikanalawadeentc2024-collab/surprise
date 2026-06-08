@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Letters For My Best Friend 💙</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#d6ecff,#b9deff,#8ec9ff);
+min-height:100vh;
+overflow-x:hidden;
+padding:30px;
+text-align:center;
+}
+
+/* Floating Flowers */
+
+.flower{
+position:fixed;
+font-size:28px;
+animation:float 12s linear infinite;
+opacity:0.7;
+z-index:0;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh) rotate(0deg);
+}
+100%{
+transform:translateY(-100px) rotate(360deg);
+}
+}
+
+h1{
+color:#0d4f8b;
+font-size:3rem;
+margin-bottom:10px;
+}
+
+.subtitle{
+color:#1e5f9f;
+font-size:1.2rem;
+margin-bottom:40px;
+}
+
+.container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+max-width:1200px;
+margin:auto;
+position:relative;
+z-index:2;
+}
+
+.envelope{
+background:white;
+border-radius:20px;
+padding:30px;
+cursor:pointer;
+box-shadow:0 8px 20px rgba(0,0,0,0.15);
+transition:.3s;
+}
+
+.envelope:hover{
+transform:translateY(-8px);
+}
+
+.icon{
+font-size:60px;
+}
+
+.title{
+margin-top:15px;
+font-size:18px;
+font-weight:bold;
+color:#0d4f8b;
+}
+
+/* Popup */
+
+.popup{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.6);
+justify-content:center;
+align-items:center;
+padding:20px;
+z-index:100;
+}
+
+.popup-content{
+background:#f8fcff;
+max-width:700px;
+width:100%;
+padding:35px;
+border-radius:25px;
+text-align:left;
+animation:show .4s ease;
+}
+
+@keyframes show{
+from{
+transform:scale(.8);
+opacity:0;
+}
+to{
+transform:scale(1);
+opacity:1;
+}
+}
+
+.popup-content h2{
+color:#0d4f8b;
+margin-bottom:15px;
+}
+
+.popup-content p{
+line-height:1.9;
+font-size:18px;
+color:#333;
+}
+
+.close{
+float:right;
+font-size:30px;
+cursor:pointer;
+color:#0d4f8b;
+}
+
+.footer{
+margin-top:40px;
+color:#0d4f8b;
+font-size:18px;
+}
+
+</style>
+</head>
+<body>
+
+<h1>💙 Letters For My Best Friend 💙</h1>
+
+<p class="subtitle">
+Open a letter whenever you need it 🌸
+</p>
+
+<div class="container">
+
+<div class="envelope" onclick="openLetter(0)">
+<div class="icon">💌</div>
+<div class="title">Open When You Need Advice</div>
+</div>
+
+<div class="envelope" onclick="openLetter(1)">
+<div class="icon">💌</div>
+<div class="title">Open When You Feel Like Giving Up</div>
+</div>
+
+<div class="envelope" onclick="openLetter(2)">
+<div class="icon">💌</div>
+<div class="title">Open When You Achieve Something Big</div>
+</div>
+
+<div class="envelope" onclick="openLetter(3)">
+<div class="icon">💌</div>
+<div class="title">Open After Your Heartbreak</div>
+</div>
+
+<div class="envelope" onclick="openLetter(4)">
+<div class="icon">💌</div>
+<div class="title">Open When You Are Bored</div>
+</div>
+
+<div class="envelope" onclick="openLetter(5)">
+<div class="icon">💌</div>
+<div class="title">Open When you think Nobody Understands You</div>
+</div>
+
+<div class="envelope" onclick="openLetter(6)">
+<div class="icon">💌</div>
+<div class="title">Open When You Are Angry</div>
+</div>
+
+<div class="envelope" onclick="openLetter(7)">
+<div class="icon">💌</div>
+<div class="title">Open When You Are Stressed</div>
+</div>
+
+</div>
+
+<div class="footer">
+Made with 💙 for my favorite person
+</div>
+
+<div class="popup" id="popup">
+<div class="popup-content">
+
+<span class="close" onclick="closeLetter()">&times;</span>
+
+<h2 id="letterTitle"></h2>
+
+<p id="letterText"></p>
+
+</div>
+</div>
+
+<script>
+
+const letters=[
+
+{
+title:"Open When You Need Advice",
+text:`Dear Duggu,
+
+You already have more wisdom inside you than you realize.
+
+Take a moment to listen to your heart.
+Think about what will make future you proud.
+
+You don't have to have every answer today.
+Trust yourself.
+You are capable, intelligent, and stronger than you know.
+
+Love,
+Your Guddu 💙`
+},
+
+{
+title:"Open When You Feel Like Giving Up",
+text:`Dear Duggu,
+
+Please don't stop here.
+
+You have survived every difficult day before this one.
+You are closer to your goals than you think.
+
+Take a break if you need to.
+Rest if you need to.
+
+But don't quit.
+
+I believe in you even when you don't believe in yourself.
+
+Love,
+Your Guddu 💙`
+},
+
+{
+title:"Open When You Achieve Something Big",
+text:`Dear Duggu,
+
+I'M SO PROUD OF YOU!
+
+You worked hard for this moment.
+
+Celebrate yourself.
+Smile.
+Take photos.
+Enjoy every second.
+
+You deserve this success.
+
+Love,
+Your Guddu 💙`
+},
+
+{
+title:"Open After Your Heartbreak",
+text:`Dear Duggu,
+
+I know your heart hurts right now.
+
+But someone leaving your life does not reduce your worth.
+
+You are lovable.
+You are beautiful.
+You are enough.
+
+One day this pain will become a memory.
+
+Love,
+Your Guddu 💙`
+},
+
+{
+title:"Open When You Are Bored",
+text:`Dear Duggu,
+
+Time for a challenge!
+
+Make your favorite drink.
+Watch your comfort movie.
+Dance to your favorite song.
+Take random selfies.
+
+Or call me and let's create chaos together.
+
+Love,
+Your Guddu 💙`
+},
+
+{
+title:"Open When Nobody Understands You",
+text:`Dear Duggu,
+Even when the world feels distant,
+please remember there is someone who understands your heart.
+
+You don't always need to explain yourself.
+
+You are seen.
+You are heard.
+You matter.
+
+Love,
+Your Guddu 💙`
+},
+
+{
+title:"Open When You Are Angry",
+text:`Dear Duggu,
+
+Anger is a feeling.
+It will pass.
+
+Don't let a temporary emotion make permanent decisions.
+
+Take your time.
+Drink some water.
+Breathe.
+
+You are stronger than this moment.
+
+Love,
+Your Guddu 💙`
+},
+
+{
+title:"Open When You Are Stressed",
+text:`Dear Duggu,
+
+You are carrying a lot right now.
+
+Please be gentle with yourself.
+
+You don't need to solve everything today.
+
+Take one small step.
+Then another.
+
+Everything will work out eventually.
+
+Love,
+Your Guddu 💙`
+}
+
+];
+
+function openLetter(index){
+document.getElementById("popup").style.display="flex";
+document.getElementById("letterTitle").innerText=letters[index].title;
+document.getElementById("letterText").innerText=letters[index].text;
+}
+
+function closeLetter(){
+document.getElementById("popup").style.display="none";
+}
+
+/* Floating Blue Flowers */
+
+for(let i=0;i<35;i++){
+
+let flower=document.createElement("div");
+
+flower.className="flower";
+
+flower.innerHTML=Math.random()>0.5?"🌸":"🦋";
+
+flower.style.left=Math.random()*100+"vw";
+
+flower.style.animationDuration=(8+Math.random()*8)+"s";
+
+flower.style.animationDelay=Math.random()*5+"s";
+
+document.body.appendChild(flower);
+}
+
+</script>
+
+</body>
+</html>
